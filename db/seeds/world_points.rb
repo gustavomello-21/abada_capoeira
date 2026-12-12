@@ -130,3 +130,26 @@ africa_points.each do |attrs|
   puts "#{point.teacher_name}: #{point.geocode_status} (#{point.latitude}, #{point.longitude})"
   sleep 1.1
 end
+
+# Nordeste do Brasil — núcleos e nomes FICTÍCIOS, criados só para popular o mapa
+# na demonstração (não correspondem a pessoas ou endereços reais).
+# Remover antes de usar em produção.
+nordeste_points = [
+  { teacher_name: "Mestrando Maré",       street: "Avenida Sete de Setembro",        number: "1200", city: "Salvador",    state: "BA" },
+  { teacher_name: "Professora Brisa",     street: "Avenida Boa Viagem",              number: "800",  city: "Recife",      state: "PE" },
+  { teacher_name: "Mestrando Sertão",     street: "Avenida Beira Mar",               number: "3000", city: "Fortaleza",   state: "CE" },
+  { teacher_name: "Professor Cajá",       street: "Avenida Engenheiro Roberto Freire", number: "500", city: "Natal",     state: "RN" },
+  { teacher_name: "Instrutora Jandaia",   street: "Avenida Epitácio Pessoa",         number: "700",  city: "João Pessoa", state: "PB" },
+  { teacher_name: "Mestrando Coqueiro",   street: "Avenida Álvaro Otacílio",         number: "250",  city: "Maceió",      state: "AL" },
+  { teacher_name: "Professor Tucum",      street: "Avenida Santos Dumont",           number: "400",  city: "Aracaju",     state: "SE" },
+  { teacher_name: "Mestrando Buriti",     street: "Avenida Litorânea",               number: "100",  city: "São Luís",    state: "MA" },
+  { teacher_name: "Professora Carnaúba",  street: "Avenida Frei Serafim",            number: "900",  city: "Teresina",    state: "PI" }
+].map do |attrs|
+  attrs.merge(country: "Brasil", details: "[Dados fictícios para demonstração]")
+end
+
+nordeste_points.each do |attrs|
+  point = Point.find_or_create_by!(teacher_name: attrs[:teacher_name]) { |p| p.assign_attributes(attrs) }
+  puts "#{point.teacher_name} (#{point.city}): #{point.geocode_status} (#{point.latitude}, #{point.longitude})"
+  sleep 1.1
+end
