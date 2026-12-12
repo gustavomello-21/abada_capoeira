@@ -72,3 +72,6 @@ end
 puts "Seed concluída."
 puts "Admin: admin@abadacapoeira.com.br / senha123456"
 puts "Aluno: aluno@abadacapoeira.com.br / senha123456"
+
+# Núcleos pelo mundo (inclui dados fictícios de demonstração).
+load Rails.root.join("db/seeds/world_points.rb")
