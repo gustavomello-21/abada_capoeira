@@ -25,6 +25,7 @@ class PointsController < ApplicationController
       phone: point.phone,
       city: point.city,
       state: point.state,
+      country: point.country,
       address: point.full_street_address,
       details: point.details,
       latitude: point.latitude,

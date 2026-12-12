@@ -8,8 +8,6 @@
       <%= link_to "Encontre uma Abada", points_path, class: "hover:text-brand-200" %>
 
       <% if user_signed_in? %>
-        <%= link_to "Eventos", events_path, class: "hover:text-brand-200" %>
-
         <% if current_user.admin? %>
           <%= link_to "Painel Admin", admin_root_path, class: "hover:text-brand-200" %>
         <% end %>

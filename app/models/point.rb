@@ -9,18 +9,30 @@ class Point < ApplicationRecord
     [ "São Paulo", "SP" ], [ "Sergipe", "SE" ], [ "Tocantins", "TO" ]
   ].freeze
 
+  # Sugestões para o campo de país (o campo aceita qualquer texto).
+  COUNTRIES = [
+    "Brasil", "Argentina", "Chile", "Uruguai", "Paraguai", "Bolívia", "Colômbia", "Peru", "Venezuela",
+    "Estados Unidos", "Canadá", "México", "Portugal", "Espanha", "França", "Alemanha", "Itália",
+    "Reino Unido", "Irlanda", "Holanda", "Bélgica", "Suíça", "Suécia", "Noruega", "Dinamarca", "Polônia",
+    "Japão", "China", "Austrália", "Nova Zelândia", "Angola", "Moçambique", "África do Sul", "Israel"
+  ].freeze
+
+  def brazil?
+    country.to_s.strip.downcase.in?(%w[brasil brazil br])
+  end
+
   has_one_attached :photo
 
   geocoded_by :full_street_address
   after_validation :geocode, if: :address_changed?
   after_validation :update_geocode_status
 
-  validates :teacher_name, :phone, :street, :city, :state, presence: true
+  validates :teacher_name, :street, :city, :state, :country, presence: true
 
   scope :geocoded, -> { where.not(latitude: nil, longitude: nil) }
 
   def full_street_address
-    [ street, number, neighborhood, city, state, zip_code, "Brasil" ].compact_blank.join(", ")
+    [ street, number, neighborhood, city, state, zip_code, country ].compact_blank.join(", ")
   end
 
   # Geocodifica tentando primeiro o endereço mais completo e "recuando" para
@@ -47,7 +59,7 @@ class Point < ApplicationRecord
   end
 
   def address_changed?
-    street_changed? || number_changed? || neighborhood_changed? || city_changed? || state_changed? || zip_code_changed?
+    street_changed? || number_changed? || neighborhood_changed? || city_changed? || state_changed? || zip_code_changed? || country_changed?
   end
 
   def self.near_ordered(lat, lng)
@@ -58,9 +70,9 @@ class Point < ApplicationRecord
 
   def geocode_search_candidates
     [
-      [ street, number, city, state, zip_code, "Brasil" ],
-      [ street, city, state, "Brasil" ],
-      [ city, state, "Brasil" ]
+      [ street, number, city, state, zip_code, country ],
+      [ street, city, state, country ],
+      [ city, state, country ]
     ].map { |parts| parts.compact_blank.join(", ") }.uniq.reject(&:blank?)
   end
 

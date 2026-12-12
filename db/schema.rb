@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_09_10_140259) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_12_130000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -74,7 +74,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_10_140259) do
 
   create_table "points", force: :cascade do |t|
     t.string "teacher_name", null: false
-    t.string "phone", null: false
+    t.string "phone"
     t.string "street", null: false
     t.string "number"
     t.string "complement"
@@ -88,6 +88,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_10_140259) do
     t.string "geocode_status", default: "pending", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "country", default: "Brasil", null: false
     t.index ["latitude", "longitude"], name: "index_points_on_latitude_and_longitude"
   end
 

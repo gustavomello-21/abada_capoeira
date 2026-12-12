@@ -17,19 +17,29 @@
     </div>
     <div>
       <%= f.label :phone, class: "block text-sm font-medium text-gray-700" %>
-      <%= f.text_field :phone, inputmode: "tel", maxlength: 15,
-            data: { controller: "masked-input", action: "input->masked-input#format" },
+      <%= f.text_field :phone, inputmode: "tel", maxlength: 25, placeholder: "+55 11 91234-5678",
             class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500" %>
+      <p class="mt-1 text-xs text-gray-500">Com código do país (ex.: +55, +1, +351) para o WhatsApp funcionar.</p>
     </div>
+  </div>
+
+  <div>
+    <%= f.label :country, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :country, list: "countries", autocomplete: "off",
+          data: { cep_target: "country", action: "input->cep#mask" },
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500" %>
+    <datalist id="countries">
+      <% Point::COUNTRIES.each do |name| %><option value="<%= name %>"></option><% end %>
+    </datalist>
   </div>
 
   <div class="grid sm:grid-cols-3 gap-4">
     <div>
-      <%= f.label :zip_code, "CEP", class: "block text-sm font-medium text-gray-700" %>
-      <%= f.text_field :zip_code, inputmode: "numeric", maxlength: 9, placeholder: "00000-000",
+      <%= f.label :zip_code, "CEP / Código postal", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :zip_code, maxlength: 12, placeholder: "00000-000",
             data: { cep_target: "zip", action: "input->cep#mask" },
             class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500" %>
-      <p class="mt-1 text-xs text-gray-500">Digite o CEP para preencher o endereço automaticamente.</p>
+      <p class="mt-1 text-xs text-gray-500">No Brasil, digite o CEP para preencher o endereço automaticamente.</p>
     </div>
     <div>
       <%= f.label :number, "Número", class: "block text-sm font-medium text-gray-700" %>
@@ -61,11 +71,12 @@
             class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500" %>
     </div>
     <div>
-      <%= f.label :state, "Estado (UF)", class: "block text-sm font-medium text-gray-700" %>
-      <%= f.select :state, options_for_select(Point::BRAZILIAN_STATES.map { |name, uf| [ "#{name} (#{uf})", uf ] }, point.state),
-            { include_blank: "Selecione..." },
-            data: { cep_target: "state" },
+      <%= f.label :state, "Estado / Província", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :state, list: "br-states", data: { cep_target: "state" },
             class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500" %>
+      <datalist id="br-states">
+        <% Point::BRAZILIAN_STATES.each do |name, uf| %><option value="<%= uf %>"><%= name %></option><% end %>
+      </datalist>
     </div>
   </div>
 

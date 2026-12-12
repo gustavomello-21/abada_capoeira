@@ -20,17 +20,19 @@
   </head>
 
   <body class="bg-gray-50 min-h-screen">
-    <%= render "shared/navbar" %>
-
-    <main class="container mx-auto px-4 py-6">
-      <% if notice %>
-        <div class="mb-4 rounded-md bg-brand-green-50 border border-brand-green-200 text-brand-green-800 px-4 py-3 text-sm"><%= notice %></div>
-      <% end %>
-      <% if alert %>
-        <div class="mb-4 rounded-md bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><%= alert %></div>
-      <% end %>
-
+    <% if content_for?(:fullscreen) %>
       <%= yield %>
-    </main>
+    <% else %>
+      <main class="container mx-auto px-4 py-6">
+        <% if notice %>
+          <div class="mb-4 rounded-md bg-brand-green-50 border border-brand-green-200 text-brand-green-800 px-4 py-3 text-sm"><%= notice %></div>
+        <% end %>
+        <% if alert %>
+          <div class="mb-4 rounded-md bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm"><%= alert %></div>
+        <% end %>
+
+        <%= yield %>
+      </main>
+    <% end %>
   </body>
 </html>

@@ -3,13 +3,21 @@ import { Controller } from "@hotwired/stimulus"
 // Aplica máscara de CEP e, quando o CEP fica completo, busca o endereço no
 // ViaCEP para preencher rua, bairro, cidade e UF automaticamente.
 export default class extends Controller {
-  static targets = ["zip", "street", "neighborhood", "city", "state"]
+  static targets = ["zip", "country", "street", "neighborhood", "city", "state"]
 
   connect() {
     this.mask()
   }
 
+  get brazil() {
+    if (!this.hasCountryTarget) return true
+    return ["brasil", "brazil", "br"].includes(this.countryTarget.value.trim().toLowerCase())
+  }
+
   mask() {
+    // Fora do Brasil o código postal é livre: sem máscara nem busca no ViaCEP.
+    if (!this.brazil) return
+
     const digits = this.zipTarget.value.replace(/\D/g, "").slice(0, 8)
     this.zipTarget.value = digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits
 
