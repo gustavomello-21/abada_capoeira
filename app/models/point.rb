@@ -24,7 +24,10 @@ class Point < ApplicationRecord
   has_one_attached :photo
 
   geocoded_by :full_street_address
-  after_validation :geocode, if: :address_changed?
+  # Permite informar latitude/longitude manualmente (ex.: seeds) sem chamar o geocodificador.
+  attr_accessor :skip_geocoding
+
+  after_validation :geocode, if: -> { address_changed? && !skip_geocoding }
   after_validation :update_geocode_status
 
   validates :teacher_name, :street, :city, :state, :country, presence: true
